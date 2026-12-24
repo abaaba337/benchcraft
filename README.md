@@ -3,8 +3,8 @@
 # Flow2Bench: Turn your research into benchmark tasks for AI agents
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow2bench-dark.svg">
-  <img src="assets/flow2bench-light.svg" width="380" alt="Flow2Bench logo">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow2bench-wide-dark.svg">
+  <img src="assets/flow2bench-wide-light.svg" width="480" alt="Flow2Bench logo">
 </picture>
 
 [![How it works](https://img.shields.io/badge/HOW_IT_WORKS-1E293B?style=flat-square)](#how-it-works) [![Status: early development](https://img.shields.io/badge/EARLY_DEVELOPMENT-10B981?style=flat-square)](#status)
