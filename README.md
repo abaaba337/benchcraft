@@ -32,8 +32,6 @@ This is the planned process for building a task with benchcraft:
   <img src="assets/process-en-light.svg" width="640" alt="Your research, then five steps: find a task, shape the proposal, build the task, test and refine, prepare the pull request. Building and testing repeat until every check passes.">
 </picture>
 
-</div>
-
 | Stage | You | benchcraft |
 | --- | --- | --- |
 | Find a task | Provide papers, code and data | Suggests candidates and checks them against the proposal rubric |
@@ -41,6 +39,8 @@ This is the planned process for building a task with benchcraft:
 | Build the task | Write the instruction and the reference solution | Sets up the environment and drafts the verifier |
 | Test and refine | Decide what counts as correct | Looks for ambiguities and shortcuts, and measures difficulty |
 | Prepare the pull request | Review and submit | Runs the checks and collects the evidence |
+
+</div>
 
 ## Layout
 
