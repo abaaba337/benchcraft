@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.Identifier
+
+# Firedrake output (large, reproducible)
+*.pvd
+*.vtu
+*.xdmf
+*.h5
+
+# Credentials
+.env
+.env.*
+
+# Local session state
+.claude/
+.codex/
+.vscode/
+
+# Node
+node_modules/
+dist/
+
+# Upstream rules, fetched by dependency/fetch_upstream.sh
+dependency/upstream/
+
+# Harbor run output
+jobs/
+
+# Task packages hold reference solutions and hidden data: never in this repository's history
+benchmark/*/
