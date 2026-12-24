@@ -8,7 +8,7 @@ COMMIT=fc419feb6495613b40b4b8c7049ab93ca58087e0
 
 case "${1:-}" in
   "")           DIRS=(rubrics ci_checks tools .github) ;;
-  --with-tasks) DIRS=(rubrics ci_checks tools .github tasks) ;;
+  --with-tasks) DIRS=(rubrics ci_checks tools .github tasks lite) ;;
   *)            echo "usage: $0 [--with-tasks]" >&2; exit 2 ;;
 esac
 
