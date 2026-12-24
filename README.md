@@ -15,50 +15,103 @@
 
 ## Goals
 
-benchcraft works on two questions, side by side.
+The purpose of benchcraft is to help advance **recursive self-improvement (RSI)**: models that build benchmarks hard enough to show what models cannot do yet.
 
-**1. Help researchers build better benchmarks.** benchcraft uses a set of skills to help experienced researchers turn their own results into high-quality benchmark tasks. It follows the standard process of [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science), and aims for tasks that meet its bar for merging. You bring the science and write the task yourself; benchcraft guides you through the process, builds the scaffolding and checks the result.
+**Build.** benchcraft gives an agent one skill for each stage of building a benchmark task, from finding the problem to the finished package. An agent can work through all stages alone, or together with a researcher who brings the problem and the expertise.
 
-**2. Measure how well models build benchmarks.** With no human help and no hints, can a large model write tasks hard enough to defeat other agents, or even its own sub-agents? Authors and solvers are strictly isolated from each other. We want this benchmark to help advance recursive self-improvement (RSI).
+**Evaluate.** Two questions decide how good a task is. Does it pass our review sandbox, which replays the review pipeline of [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science), an established benchmark of real research work? And does it defeat other agents, or even the author's own sub-agents, when authors and solvers are strictly isolated from each other?
 
 ## How it works
 
-This is the planned process for building a task with benchcraft:
+This is the process for building a task with benchcraft. An agent can do every stage; you can step in at any point.
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/process-en-dark.svg">
-  <img src="assets/process-en-light.svg" width="640" alt="Your research, then five steps: find a task, shape the proposal, build the task, test and refine, prepare the pull request. Building and testing repeat until every check passes.">
+  <img src="assets/process-en-light.svg" width="640" alt="Your research, then five steps: find a task, shape the proposal, build the task, test and refine, submit to the sandbox. Building and testing repeat until every check passes.">
 </picture>
 
-| Stage | You | benchcraft |
+| Stage | What happens | Skills |
 | --- | --- | --- |
-| Find a task | Provide papers, code and data | Suggests candidates and checks them against the proposal rubric |
-| Shape the proposal | Write the proposal | Asks questions and simulates the review |
-| Build the task | Write the instruction and the reference solution | Sets up the environment and drafts the verifier |
-| Test and refine | Decide what counts as correct | Looks for ambiguities and shortcuts, and measures difficulty |
-| Prepare the pull request | Review and submit | Runs the checks and collects the evidence |
+| Find a task | Finds problems in papers, code and data that are hard and can be checked by a program | `01-find-task` |
+| Shape the proposal | Tries a small version and judges the idea against the proposal criteria | `02-shape-proposal` |
+| Build the task | Builds the environment, the instruction, the reference solution and the verifier | `03-build-environment`, `04-write-instruction`, `05-build-solution`, `06-build-verifier` |
+| Test and refine | Runs all checks, attacks the task, measures its difficulty and makes it harder | `07-run-checks`, `08-attack-task`, `09-measure-difficulty` |
+| Submit to the sandbox | Replays the review pipeline of Terminal-Bench-Science; accepted tasks join our benchmark | `10-submit-task`, `11-review-task` |
 
 </div>
+
+## Getting started
+
+benchcraft runs on Linux, macOS and Windows with WSL 2. On Windows, do everything inside WSL.
+
+**1. Check what you need**
+
+| Tool | Needed for |
+| --- | --- |
+| [Git](https://git-scm.com/downloads) and [Python](https://www.python.org/downloads/) 3.11 or later | Everything |
+| An agent: [Claude Code](https://code.claude.com/docs/en/setup), [Codex](https://learn.chatgpt.com/docs/codex/cli) or [Antigravity](https://antigravity.google/docs/cli/install) | Building tasks; install one and sign in with your own account |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | Installing Harbor and checking similarity to published tasks |
+| [Harbor](https://pypi.org/project/harbor/0.30.0/) 0.30.0 and [Docker](https://docs.docker.com/get-started/get-docker/) | Running tasks in containers; you can add them later |
+
+With Docker Desktop on Windows, also turn on [WSL integration](https://docs.docker.com/desktop/features/wsl/).
+
+**2. Download benchcraft and the pinned Terminal-Bench-Science rules**
+
+```bash
+git clone https://github.com/abaaba337/benchcraft.git
+cd benchcraft
+dependency/fetch_upstream.sh
+```
+
+While the repository is private, you need access to it. If Git cannot sign in, use the [GitHub CLI](https://cli.github.com/): run `gh auth login`, then `gh repo clone abaaba337/benchcraft`.
+
+The rules take about 15 MB. The similarity check also needs the published tasks, 4.2 GB in total. Add them at any time:
+
+```bash
+dependency/fetch_upstream.sh --with-tasks
+```
+
+**3. Install Harbor**
+
+```bash
+uv tool install --python 3.12 harbor==0.30.0
+```
+
+**4. Start the workbench**
+
+```bash
+frontend/workbench
+```
+
+Open the address it prints in your browser. Do not share it: it gives full access to your account on this computer. The workbench runs until you press Ctrl+C.
+
+**5. Check the setup**
+
+Run these in the `benchcraft` folder, in a second terminal:
+
+```bash
+python3 skill/10-submit-task/scripts/test_sandbox.py   # ends with OK
+harbor --version                                       # prints 0.30.0
+docker info                                            # shows a Server section without errors
+```
+
+The first command tests the review sandbox with stand-ins, so it needs neither Harbor nor Docker and costs nothing. In the workbench, the step Test also shows which tools are missing.
+
+Working with an agent uses your plan or credit with its provider. Reviews, model runs and attacks call models as well, need credentials for their providers and can cost much more. Agree on a budget first.
 
 ## Layout
 
 | Folder | Content |
 | --- | --- |
 | `frontend/` | User interface |
-| `skill/` | Skills that guide each stage of the process |
+| `skill/` | One core skill for the process, and one skill for each stage |
 | `dependency/` | Tools and pinned upstream rules |
 | `benchmark/` | Benchmark cases developed with benchcraft |
 
 ## Status
 
-Early development. No skill, interface or benchmark case is available yet.
-
-To fetch the pinned Terminal-Bench-Science guides, rubrics and checks:
-
-```bash
-dependency/fetch_upstream.sh
-```
+Early development. The skills are written: `00-tbs-development` holds the process that every task must follow, ten more cover its stages, and `11-review-task` holds the standards of the reviewers, learned from the comments of people who review for Terminal-Bench-Science. Neither the skills nor the review sandbox have been tried on a complete task yet.
 
 This is an independent project and is not affiliated with the Terminal-Bench-Science team.

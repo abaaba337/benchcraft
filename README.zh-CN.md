@@ -15,50 +15,103 @@
 
 ## 目标
 
-benchcraft 同步做两件事。
+benchcraft 的最终目的是推动**递归式自我改进（RSI）**：让大模型自己做出足够难的 benchmark，找出大模型现在还做不到的事。
 
-**1. 帮助科研人员做出更好的 benchmark。** benchcraft 用一组 skill，帮助有科研积累的研究人员把自己的成果转化成高质量的评测任务。它参照 [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science) 的标准流程，目标是让任务达到能合并进去的标准。科学内容由你提供，任务由你自己写；benchcraft 带你走完流程，搭好框架，并检查结果。
+**开发。** benchcraft 把开发一个评测任务的过程拆成多个环节，从找题目到完整的任务包，每个环节给智能体一个 skill。智能体可以独立走完全程，也可以和科研人员合作，由科研人员提供问题和专业知识。
 
-**2. 评测大模型开发 benchmark 的能力。** 在没有人类帮助和提示的情况下，大模型能不能出足够难的题，难倒其他智能体，甚至难倒它自己的子智能体？出题方和解题方严格隔离。我们希望这个 benchmark 有助于推动递归式自我改进（RSI）。
+**评估。** 一个任务好不好，看两个问题。它能通过我们的评审沙箱吗？沙箱模拟的是 [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science) 的评审流水线，那是一个以真实科研工作为题的成熟 benchmark。在出题方和解题方严格隔离的前提下，它能不能难倒其他智能体，甚至难倒出题方自己的子智能体？
 
 ## 工作流程
 
-以下是计划中用 benchcraft 做一个任务的流程：
+以下是用 benchcraft 做一个任务的流程。每个阶段都可以由智能体完成，你也可以随时介入。
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/process-zh-dark.svg">
-  <img src="assets/process-zh-light.svg" width="640" alt="从你的研究出发，分五步：找题目、理清提案、搭建任务、测试和改进、准备 PR。搭建和测试反复进行，直到检查全部通过。">
+  <img src="assets/process-zh-light.svg" width="640" alt="从你的研究出发，分五步：找题目、理清提案、搭建任务、测试和改进、提交沙箱评审。搭建和测试反复进行，直到检查全部通过。">
 </picture>
 
-| 阶段 | 你 | benchcraft |
+| 阶段 | 做什么 | skill |
 | --- | --- | --- |
-| 找题目 | 提供论文、代码和数据 | 给出候选题目，对照提案标准检查 |
-| 理清提案 | 写提案 | 提问，并模拟评审 |
-| 搭建任务 | 写任务说明和参考解 | 搭好环境，起草验证器 |
-| 测试和改进 | 决定怎样算对 | 找歧义和可以钻的空子，测难度 |
-| 准备 PR | 检查并提交 | 跑检查，整理证据 |
+| 找题目 | 从论文、代码和数据里找出够难、又能用程序检验的问题 | `01-find-task` |
+| 理清提案 | 先试一个小规模版本，再对照提案标准判断 | `02-shape-proposal` |
+| 搭建任务 | 做好环境、任务说明、参考解和验证器 | `03-build-environment`、`04-write-instruction`、`05-build-solution`、`06-build-verifier` |
+| 测试和改进 | 跑完所有检查，攻击任务，测难度并加难 | `07-run-checks`、`08-attack-task`、`09-measure-difficulty` |
+| 提交沙箱评审 | 模拟 Terminal-Bench-Science 的评审流水线，通过的任务收入我们的 benchmark | `10-submit-task`、`11-review-task` |
 
 </div>
+
+## 快速开始
+
+benchcraft 可以在 Linux、macOS 和 Windows 的 WSL 2 里运行。在 Windows 上，所有步骤都在 WSL 里做。
+
+**1. 准备工具**
+
+| 工具 | 用途 |
+| --- | --- |
+| [Git](https://git-scm.com/downloads) 和 [Python](https://www.python.org/downloads/) 3.11 或更高版本 | 所有步骤 |
+| 一个智能体：[Claude Code](https://code.claude.com/docs/en/setup)、[Codex](https://learn.chatgpt.com/docs/codex/cli) 或 [Antigravity](https://antigravity.google/docs/cli/install) | 开发任务；装一个，用自己的账号登录 |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 安装 Harbor，检查和已发布任务的相似度 |
+| [Harbor](https://pypi.org/project/harbor/0.30.0/) 0.30.0 和 [Docker](https://docs.docker.com/get-started/get-docker/) | 在容器里运行任务；可以以后再装 |
+
+在 Windows 上用 Docker Desktop 时，还要打开 [WSL 集成](https://docs.docker.com/desktop/features/wsl/)。
+
+**2. 下载 benchcraft 和固定版本的 Terminal-Bench-Science 规范**
+
+```bash
+git clone https://github.com/abaaba337/benchcraft.git
+cd benchcraft
+dependency/fetch_upstream.sh
+```
+
+仓库目前是私有的，需要有访问权限。如果 Git 无法登录，可以用 [GitHub CLI](https://cli.github.com/)：先运行 `gh auth login`，再运行 `gh repo clone abaaba337/benchcraft`。
+
+规范约 15 MB。相似度检查还需要已发布的任务，总共 4.2 GB，随时可以补上：
+
+```bash
+dependency/fetch_upstream.sh --with-tasks
+```
+
+**3. 安装 Harbor**
+
+```bash
+uv tool install --python 3.12 harbor==0.30.0
+```
+
+**4. 启动工作台**
+
+```bash
+frontend/workbench
+```
+
+在浏览器里打开它打印的地址。不要把地址分享给别人：拿到它就能完全访问你在这台电脑上的账户。工作台会一直运行，按 Ctrl+C 停止。
+
+**5. 检查是否装好**
+
+另开一个终端，在 `benchcraft` 文件夹里运行：
+
+```bash
+python3 skill/10-submit-task/scripts/test_sandbox.py   # 最后一行是 OK
+harbor --version                                       # 输出 0.30.0
+docker info                                            # 有 Server 一节，没有报错
+```
+
+第一条命令用替身测试评审沙箱，不需要 Harbor 和 Docker，也不花钱。工作台的 Test 一步也会显示还缺哪些工具。
+
+使用智能体会消耗你在对应服务商的套餐或额度。评审、模型试跑和攻击测试也要调用模型，需要相应服务商的凭据，费用可能高得多，请先定好预算。
 
 ## 目录
 
 | 文件夹 | 内容 |
 | --- | --- |
 | `frontend/` | 用户交互界面 |
-| `skill/` | 引导各个阶段的一组 skill |
+| `skill/` | 一个管流程的核心 skill，加上每个环节各一个 skill |
 | `dependency/` | 工具和固定版本的上游规范 |
 | `benchmark/` | 用 benchcraft 做出来的评测案例 |
 
 ## 现状
 
-开发初期，还没有可用的 skill、界面和评测案例。
-
-取固定版本的 Terminal-Bench-Science 指南、评审标准和检查脚本：
-
-```bash
-dependency/fetch_upstream.sh
-```
+开发初期。skill 已经写好：`00-tbs-development` 是每个任务都必须遵守的流程，另外十个对应流程的各个环节，`11-review-task` 是评审标准，从 Terminal-Bench-Science 真人评审的意见里学来。skill 和评审沙箱都还没有在完整的任务上用过。
 
 本项目是独立项目，与 Terminal-Bench-Science 团队没有隶属关系。

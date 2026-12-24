@@ -2,7 +2,7 @@
 
 ## Scope
 
-This file applies to the whole repository. benchcraft follows the standard process of Terminal-Bench-Science (TB-Science). It uses a set of skills to help experienced researchers turn their own results into high-quality benchmark tasks that meet the bar for merging into TB-Science.
+This file applies to the whole repository. The purpose of benchcraft is to help advance recursive self-improvement (RSI): models that build hard, sound benchmarks for models. Its skills take an agent, alone or together with a researcher, from a research problem to a finished benchmark task. The standard of Terminal-Bench-Science (TB-Science) is the yardstick for the result.
 
 The repository is private for now and will be open-sourced later.
 
@@ -24,7 +24,7 @@ Reading order:
 | `.gitignore` | Ignore rules | — |
 | `assets/` | Icon and images for the project page | [`assets/AGENTS.md`](assets/AGENTS.md) |
 | `frontend/` | User interface | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
-| `skill/` | Skills for building benchmarks, one per stage | [`skill/AGENTS.md`](skill/AGENTS.md) |
+| `skill/` | Skills for building benchmarks, numbered in the order of the process | [`skill/AGENTS.md`](skill/AGENTS.md) |
 | `dependency/` | External tools and pinned upstream rules | [`dependency/AGENTS.md`](dependency/AGENTS.md) |
 | `benchmark/` | Benchmark cases built with the skills | [`benchmark/AGENTS.md`](benchmark/AGENTS.md) |
 | `.agents/` | Harness: `BUGS.md` (problems and fixes), `GIT.md` (Git workflow and issue rules), `track/` (progress logs, one per working day) | — |
@@ -32,14 +32,16 @@ Reading order:
 ## Rules
 
 1. **Upstream text is the standard**: read the TB-Science original before writing about a requirement, and name the file it comes from. Do not rely on memory.
-2. **People own the science**: the user writes the task instruction and the reference solution. Skills only ask, check and scaffold.
-3. **Write as if public**: treat every file that enters git history as something that will be published.
+2. **The core skill is mandatory**: every benchmark task passes the ten gates of `skill/00-tbs-development/`, in order, with evidence on record. No gate is skipped, by a person or by a model.
+3. **Do not limit the agent**: an agent may do every step, including the instruction, the reference solution and the hardening. Submitting tasks to TB-Science is not part of this project.
+4. **Write as if public**: treat every file that enters git history as something that will be published.
    - Task packages, reference solutions, hidden data, grading details, unpublished research and credentials stay out of the repository.
    - Do not present this project as an official TB-Science project.
-4. **Do not make things up**: experimental results, references and model pass rates need a source. Mark unverified statements "To confirm:" and guesses "Inference:".
-5. **Ask before costly runs**: get the user's confirmation before calling frontier models, using a GPU or running parameter sweeps. Run one computation at a time.
-6. **Language**: everything in the repository is in English, including code, comments, skills, interface text, harness documents, logs and commit messages. The one exception is `README.zh-CN.md`.
+5. **Do not make things up**: experimental results, references and model pass rates need a source. Mark unverified statements "To confirm:" and guesses "Inference:".
+6. **Ask before costly runs**: agree with the user on a budget before calling frontier models, using a GPU or running parameter sweeps. Within the budget, no further confirmation is needed. Run one computation at a time.
+7. **Language**: everything in the repository is in English, including code, comments, skills, interface text, harness documents, logs and commit messages. The one exception is `README.zh-CN.md`.
    - Change `README.md` and `README.zh-CN.md` together; their content must match section by section.
+8. **Setup**: in a fresh clone, or when a tool is missing, follow "Setup" in [`dependency/AGENTS.md`](dependency/AGENTS.md). Tell the user before installing anything on their machine, and leave signing in to them.
 
 ## Harness rules
 
@@ -91,26 +93,26 @@ Reading order:
 
 ## Design
 
-- **Purpose**: researchers know the scientific problem but not the conventions of agent benchmarks. benchcraft fills that gap, so that they can build tasks from their own results that can be merged into TB-Science.
+- **Purpose**: advance RSI. A model that can build a hard and sound benchmark can find out what models cannot do yet, which is a step towards improving them.
+- **Evaluation**: a finished task goes through our review sandbox, which replays the TB-Science review pipeline, and joins our benchmark when it is accepted. The other measure is whether it defeats other agents, or the author's own sub-agents, under strict isolation. The TB-Science standard is a measure, not the purpose.
 - **Structure**:
 
   ```
-  research ──▶ frontend ──▶ skill ──▶ benchmark ──▶ TB-Science
-              (dialogue)  (process and  (task packages)
-                            judgement)
+  research ──▶ frontend ──▶ skill ──▶ benchmark ──▶ evaluation
+              (workbench) (one per       (task        (review sandbox,
+                           stage)        packages)     other agents)
                                ▲
                            dependency
                    (upstream standards, tools)
   ```
 
-- **Second track**: a benchmark of how well models develop benchmarks. With no human help and no hints, can a model write tasks that defeat other agents, or its own sub-agents, under proper isolation? It is meant to help advance recursive self-improvement.
 - **Key decisions**:
   - There is one source for the standards: the pinned upstream rules. Skills refer to them, and the frontend calls the skills.
-  - Skills do not write the task instruction or the reference solution, because upstream requires people to write them.
-  - Task packages stay out of this repository's git history, because upstream does not allow a task to be published elsewhere.
+  - The process has ten gates. One core skill holds the order and the common rules, and each gate has its own skill, so that an agent reads the methods and the experience at the moment it needs them.
+  - An agent may write every part of a task. The gate record says who or what wrote it.
+  - The frontend is a local web page served by the Python standard library. It runs the user's own agent CLI in a terminal inside the page, so that nobody needs an IDE and the project never handles credentials.
+  - Task packages stay out of this repository's git history, because a published task no longer measures anything.
 - **Open**:
   - Where task packages are stored and backed up. Inference: a separate private repository fits best.
-  - The form and the technology of the frontend.
-  - The stages in `skill/`, which are a draft.
   - The open-source licence.
   - The topic and test cases of the first task.

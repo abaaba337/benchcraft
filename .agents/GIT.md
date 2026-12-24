@@ -31,7 +31,7 @@ The order is fixed:
 | Skill | `skill/**` | After trying it on a real example |
 | Frontend | `frontend/**` | After it starts and the changed actions work |
 | Dependency | `dependency/**` | After the script has run successfully |
-| Case card | `benchmark/AGENTS.md` | After the task is merged upstream |
+| Case card | `benchmark/AGENTS.md` | After the review sandbox accepts the task |
 | Harness | `.agents/**`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `README.zh-CN.md` | After a real change to rules, logs or descriptions |
 | Images | `assets/**` | After checking the exported files |
 | Configuration | `.gitignore` | When it changes |
