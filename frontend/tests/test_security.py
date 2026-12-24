@@ -35,7 +35,7 @@ class Requests(ServerCase):
         self.assertEqual(self.status("POST", "/api/stop", {}, Content_Type="text/plain"), 400)
 
     def test_page_loads_without_token_and_holds_no_secret(self):
-        for path in ("/", "/app.js", "/images/icon.svg"):
+        for path in ("/", "/app.js", "/images/favicon.svg"):
             response, data = self.request("GET", path, Authorization=None)
             self.assertEqual(response.status, 200, path)
             self.assertNotIn(self.app.token.encode(), data)
