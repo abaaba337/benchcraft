@@ -62,10 +62,9 @@ benchcraft 可以在 Linux、macOS 和 Windows 的 WSL 2 里运行。在 Windows
 ```bash
 git clone https://github.com/abaaba337/benchcraft.git
 cd benchcraft
+git config core.hooksPath .githooks   # 拦住直接推送到 main
 dependency/fetch_upstream.sh
 ```
-
-仓库目前是私有的，需要有访问权限。如果 Git 无法登录，可以用 [GitHub CLI](https://cli.github.com/)：先运行 `gh auth login`，再运行 `gh repo clone abaaba337/benchcraft`。
 
 规范约 15 MB。相似度检查还需要已发布的任务，总共 4.2 GB，随时可以补上：
 
@@ -100,6 +99,20 @@ docker info                                            # 有 Server 一节，没
 第一条命令用替身测试评审沙箱，不需要 Harbor 和 Docker，也不花钱。工作台的 Test 一步也会显示还缺哪些工具。
 
 使用智能体会消耗你在对应服务商的套餐或额度。评审、模型试跑和攻击测试也要调用模型，需要相应服务商的凭据，费用可能高得多，请先定好预算。
+
+## 协作方式
+
+每个人都在自己的分支上开发，`main` 只能通过 pull request 合并，合并前需要一人批准。没有写权限时，先 [fork](https://github.com/abaaba337/benchcraft/fork) 本仓库，再从你的 fork 提 pull request。
+
+```bash
+git fetch origin
+git switch -c <你的 GitHub 用户名>/<任务名> origin/main
+# 开发、提交，然后：
+git push -u origin HEAD
+gh pr create --base main
+```
+
+任务包只留在你的电脑上，或放进你自己的私有仓库。Git 在这里会忽略它们，这样任何分支都不会泄露解法。
 
 ## 目录
 
