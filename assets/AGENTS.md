@@ -9,8 +9,7 @@ Images for the project page.
 | Path | Content |
 | --- | --- |
 | `AGENTS.md` | This file |
-| `flow2bench-light.svg`, `flow2bench-dark.svg` | The logo for light and dark pages: streams with nodes flow into a bar chart, with the name Flow2Bench below |
-| `flow2bench-wide-light.svg`, `flow2bench-wide-dark.svg` | The same logo with the name beside the mark, for the header of the workbench |
+| `flow2bench-wide-light.svg`, `flow2bench-wide-dark.svg` | The logo for light and dark pages: streams with nodes flow into a bar chart, with the name Flow2Bench beside them. Used by the READMEs and the workbench |
 | `icon.svg` | The mark on a square tile, with only three streams, so that it stays clear at small sizes |
 | `icon.png` | The icon at 512 × 512 with a transparent background |
 | `workflow-<lang>-<mode>.svg` | The process diagram in the READMEs, 4 files: `en` or `zh`, `light` or `dark` |
