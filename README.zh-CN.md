@@ -3,8 +3,8 @@
 # Flow2Bench：把你的研究变成 AI 智能体的评测任务
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" width="380" alt="Flow2Bench 标志">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow2bench-dark.svg">
+  <img src="assets/flow2bench-light.svg" width="380" alt="Flow2Bench 标志">
 </picture>
 
 [![工作流程](https://img.shields.io/badge/工作流程-1E293B?style=flat-square)](#工作流程) [![现状：开发初期](https://img.shields.io/badge/开发初期-10B981?style=flat-square)](#现状)
@@ -28,8 +28,8 @@ Flow2Bench 的最终目的是推动**递归式自我改进（RSI）**：让大�
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/process-zh-dark.svg">
-  <img src="assets/process-zh-light.svg" width="640" alt="从你的研究出发，分五步：找题目、理清提案、搭建任务、测试和改进、提交沙箱评审。搭建和测试反复进行，直到检查全部通过。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-zh-dark.svg">
+  <img src="assets/workflow-zh-light.svg" width="640" alt="从你的研究出发，分五步：找题目、理清提案、搭建任务、测试和改进、提交沙箱评审。搭建和测试反复进行，直到检查全部通过。">
 </picture>
 
 | 阶段 | 做什么 | skill |
