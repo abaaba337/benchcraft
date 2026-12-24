@@ -4,7 +4,7 @@
 
 This file applies to the whole repository. The purpose of benchcraft is to help advance recursive self-improvement (RSI): models that build hard, sound benchmarks for models. Its skills take an agent, alone or together with a researcher, from a research problem to a finished benchmark task. The standard of Terminal-Bench-Science (TB-Science) is the yardstick for the result.
 
-The repository is private for now and will be open-sourced later.
+The repository is public.
 
 Reading order:
 
@@ -27,6 +27,7 @@ Reading order:
 | `skill/` | Skills for building benchmarks, numbered in the order of the process | [`skill/AGENTS.md`](skill/AGENTS.md) |
 | `dependency/` | External tools and pinned upstream rules | [`dependency/AGENTS.md`](dependency/AGENTS.md) |
 | `benchmark/` | Benchmark cases built with the skills | [`benchmark/AGENTS.md`](benchmark/AGENTS.md) |
+| `.githooks/` | Hook that refuses direct pushes to `main` | — |
 | `.agents/` | Harness: `BUGS.md` (problems and fixes), `GIT.md` (Git workflow and issue rules), `track/` (progress logs, one per working day) | — |
 
 ## Rules
@@ -34,7 +35,7 @@ Reading order:
 1. **Upstream text is the standard**: read the TB-Science original before writing about a requirement, and name the file it comes from. Do not rely on memory.
 2. **The core skill is mandatory**: every benchmark task passes the ten gates of `skill/00-tbs-development/`, in order, with evidence on record. No gate is skipped, by a person or by a model.
 3. **Do not limit the agent**: an agent may do every step, including the instruction, the reference solution and the hardening. Submitting tasks to TB-Science is not part of this project.
-4. **Write as if public**: treat every file that enters git history as something that will be published.
+4. **Everything here is public**: every pushed branch, issue and pull request can be read by anyone.
    - Task packages, reference solutions, hidden data, grading details, unpublished research and credentials stay out of the repository.
    - Do not present this project as an official TB-Science project.
 5. **Do not make things up**: experimental results, references and model pass rates need a source. Mark unverified statements "To confirm:" and guesses "Inference:".
@@ -42,6 +43,7 @@ Reading order:
 7. **Language**: everything in the repository is in English, including code, comments, skills, interface text, harness documents, logs and commit messages. The one exception is `README.zh-CN.md`.
    - Change `README.md` and `README.zh-CN.md` together; their content must match section by section.
 8. **Setup**: in a fresh clone, or when a tool is missing, follow "Setup" in [`dependency/AGENTS.md`](dependency/AGENTS.md). Tell the user before installing anything on their machine, and leave signing in to them.
+9. **Own branch, then a pull request**: before changing anything, leave `main` for a branch named `<GitHub login>/<task-name>`. `main` changes only through pull requests. Details are in `.agents/GIT.md`.
 
 ## Harness rules
 

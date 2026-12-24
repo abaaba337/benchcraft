@@ -39,16 +39,17 @@ The reviewers of gate 10 judge by the skill `11-review-task`. Read its standards
 ## Starting a task
 
 1. Run `dependency/fetch_upstream.sh` if `dependency/upstream/` is missing.
-2. Create the workspace `benchmark/<task-name>/` (ignored by git), and copy `templates/gates.md` into it as `gates.md`.
-3. Put the task package in its own subfolder of the workspace, `benchmark/<task-name>/<task-name>/`. The gate record never goes inside the package.
-4. At the start of a session, and before each new gate, run:
+2. Work on your own branch, never on `main`: `git fetch origin && git switch -c <GitHub login>/<task-name> origin/main`. If the branch exists, switch to it.
+3. Create the workspace `benchmark/<task-name>/` (ignored by git), and copy `templates/gates.md` into it as `gates.md`.
+4. Put the task package in its own subfolder of the workspace, `benchmark/<task-name>/<task-name>/`. The gate record never goes inside the package.
+5. At the start of a session, and before each new gate, run:
 
    ```bash
    python3 skill/00-tbs-development/scripts/gate.py benchmark/<task-name>/gates.md
    ```
 
    It names the open gate, and fails if a gate was closed out of order or without evidence.
-5. Load the skill of the open gate. Close the gate only with the evidence that skill asks for.
+6. Load the skill of the open gate. Close the gate only with the evidence that skill asks for.
 
 ## When something changes
 

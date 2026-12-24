@@ -62,10 +62,9 @@ With Docker Desktop on Windows, also turn on [WSL integration](https://docs.dock
 ```bash
 git clone https://github.com/abaaba337/benchcraft.git
 cd benchcraft
+git config core.hooksPath .githooks   # refuses direct pushes to main
 dependency/fetch_upstream.sh
 ```
-
-While the repository is private, you need access to it. If Git cannot sign in, use the [GitHub CLI](https://cli.github.com/): run `gh auth login`, then `gh repo clone abaaba337/benchcraft`.
 
 The rules take about 15 MB. The similarity check also needs the published tasks, 4.2 GB in total. Add them at any time:
 
@@ -100,6 +99,20 @@ docker info                                            # shows a Server section 
 The first command tests the review sandbox with stand-ins, so it needs neither Harbor nor Docker and costs nothing. In the workbench, the step Test also shows which tools are missing.
 
 Working with an agent uses your plan or credit with its provider. Reviews, model runs and attacks call models as well, need credentials for their providers and can cost much more. Agree on a budget first.
+
+## Working together
+
+Everyone builds on their own branch, and `main` changes only through pull requests, which need one approval. Without write access, [fork](https://github.com/abaaba337/benchcraft/fork) the repository and open the pull request from your fork.
+
+```bash
+git fetch origin
+git switch -c <your-github-login>/<task-name> origin/main
+# work, commit, then:
+git push -u origin HEAD
+gh pr create --base main
+```
+
+Task packages stay on your computer or in your own private repository. Git ignores them here, so that no branch gives a solution away.
 
 ## Layout
 

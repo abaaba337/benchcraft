@@ -1,6 +1,6 @@
 # GIT.md — Git and issue rules
 
-Remote: `abaaba337/benchcraft`, private now and open source later. The harness (`.agents/`, `AGENTS.md`, `CLAUDE.md`) is committed with the repository. Single branch `main`.
+Remote: `abaaba337/benchcraft`, public. The harness (`.agents/`, `AGENTS.md`, `CLAUDE.md`) is committed with the repository.
 
 ## Part 1: Git
 
@@ -10,6 +10,9 @@ Remote: `abaaba337/benchcraft`, private now and open source later. The harness (
 - One commit has one clear purpose. Commit the frontend, skills and dependencies separately.
 - Treat unrelated changes as the user's work: do not edit, reformat or revert them.
 - Do not use `git reset --hard` or `git checkout --` on an unclear request.
+- **`main` changes only through pull requests**, for everyone, the owner included. Never push to it directly.
+- **Everyone who builds a benchmark works on their own branch**, `<GitHub login>/<task-name>`, started from the latest `main`. Nobody pushes to another person's branch unless asked. Other work uses `<GitHub login>/<topic>`.
+- Task packages stay out of these branches too: a pushed branch is as public as `main`. A branch carries the case card and improvements to the skills, the tools and the frontend.
 - Never force-push, delete remote branches or rewrite remote history.
 - Before pushing, show what will go out: `git log origin/main..HEAD --oneline` and `git diff --stat origin/main..HEAD`.
 
@@ -17,12 +20,22 @@ Remote: `abaaba337/benchcraft`, private now and open source later. The harness (
 
 The order is fixed:
 
-1. **Scope**: `git status --short`, `git diff --stat`.
-2. **Sync**: `git fetch origin`. If behind, run `git pull --ff-only`, or merge if that fails. Resolve conflicts by hand, never with `-X ours` or `-X theirs`, then rerun the affected tests.
+1. **Scope**: `git status --short`, `git diff --stat`. On `main`, create your branch first: `git switch -c <login>/<task-name>`.
+2. **Sync**: `git fetch origin`. If the branch is behind `origin/main`, merge it: `git merge origin/main`. Resolve conflicts by hand, never with `-X ours` or `-X theirs`, then rerun the affected tests.
 3. **Issue audit**: follow Part 2, section 5, and report the one-line summary.
 4. **Stage**: `git add <file> ...` with explicit paths, never `git add -A` or `git add .`. Check with `git diff --cached --name-only`.
 5. **Message**: follow section 4 and run the word check.
-6. **Commit**, then close the issues it completes with the comment "Landed: <commit>".
+6. **Commit**.
+7. **Pull request**, when the user asks: `git push -u origin <branch>`, then `gh pr create --base main`. Title and description follow section 4. After the merge, close the issues it completes with the comment "Landed: <commit>", and delete the branch only if its owner agrees.
+
+**Protection of `main`.** The GitHub ruleset "Protect main" is active:
+
+- A change needs a pull request with one approval, and every review thread resolved. New commits cancel earlier approvals.
+- Force pushes to `main` and deleting it are refused.
+- `abaaba337`, `Homingdung` and `yuewu2` may merge a pull request without meeting these conditions. The exemption holds only for pull requests, so they cannot push to `main` directly either. People who join later are not exempt.
+- An exempt merge needs the user's word: do not use `gh pr merge --admin` without being asked.
+
+The hook `.githooks/pre-push` refuses the same pushes before they leave the computer, in clones that have run `git config core.hooksPath .githooks`. To see the ruleset: `gh api repos/abaaba337/benchcraft/rules/branches/main`.
 
 ### 3. What to commit
 
