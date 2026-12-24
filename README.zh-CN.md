@@ -1,13 +1,13 @@
 <div align="center">
 
-# benchcraft：把你的研究变成 AI 智能体的评测任务
+# Flow2Bench：把你的研究变成 AI 智能体的评测任务
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" width="440" alt="benchcraft 标志">
+  <img src="assets/logo-light.svg" width="380" alt="Flow2Bench 标志">
 </picture>
 
-[![工作流程](https://img.shields.io/badge/工作流程-000000?style=flat-square)](#工作流程) [![现状：开发初期](https://img.shields.io/badge/开发初期-000000?style=flat-square)](#现状)
+[![工作流程](https://img.shields.io/badge/工作流程-1E293B?style=flat-square)](#工作流程) [![现状：开发初期](https://img.shields.io/badge/开发初期-10B981?style=flat-square)](#现状)
 
 [English](README.md) | **简体中文**
 
@@ -15,15 +15,15 @@
 
 ## 目标
 
-benchcraft 的最终目的是推动**递归式自我改进（RSI）**：让大模型自己做出足够难的 benchmark，找出大模型现在还做不到的事。
+Flow2Bench 的最终目的是推动**递归式自我改进（RSI）**：让大模型自己做出足够难的 benchmark，找出大模型现在还做不到的事。
 
-**开发。** benchcraft 把开发一个评测任务的过程拆成多个环节，从找题目到完整的任务包，每个环节给智能体一个 skill。智能体可以独立走完全程，也可以和科研人员合作，由科研人员提供问题和专业知识。
+**开发。** Flow2Bench 把开发一个评测任务的过程拆成多个环节，从找题目到完整的任务包，每个环节给智能体一个 skill。智能体可以独立走完全程，也可以和科研人员合作，由科研人员提供问题和专业知识。
 
 **评估。** 一个任务好不好，看两个问题。它能通过我们的评审沙箱吗？沙箱模拟的是 [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science) 的评审流水线，那是一个以真实科研工作为题的成熟 benchmark。在出题方和解题方严格隔离的前提下，它能不能难倒其他智能体，甚至难倒出题方自己的子智能体？
 
 ## 工作流程
 
-以下是用 benchcraft 做一个任务的流程。每个阶段都可以由智能体完成，你也可以随时介入。
+以下是用 Flow2Bench 做一个任务的流程。每个阶段都可以由智能体完成，你也可以随时介入。
 
 <div align="center">
 
@@ -44,7 +44,7 @@ benchcraft 的最终目的是推动**递归式自我改进（RSI）**：让大�
 
 ## 快速开始
 
-benchcraft 可以在 Linux、macOS 和 Windows 的 WSL 2 里运行。在 Windows 上，所有步骤都在 WSL 里做。
+Flow2Bench 可以在 Linux、macOS 和 Windows 的 WSL 2 里运行。在 Windows 上，所有步骤都在 WSL 里做。
 
 **1. 准备工具**
 
@@ -57,11 +57,11 @@ benchcraft 可以在 Linux、macOS 和 Windows 的 WSL 2 里运行。在 Windows
 
 在 Windows 上用 Docker Desktop 时，还要打开 [WSL 集成](https://docs.docker.com/desktop/features/wsl/)。
 
-**2. 下载 benchcraft 和固定版本的 Terminal-Bench-Science 规范**
+**2. 下载 Flow2Bench 和固定版本的 Terminal-Bench-Science 规范**
 
 ```bash
-git clone https://github.com/abaaba337/benchcraft.git
-cd benchcraft
+git clone https://github.com/abaaba337/flow2bench.git
+cd flow2bench
 git config core.hooksPath .githooks   # 拦住直接推送到 main
 dependency/fetch_upstream.sh
 ```
@@ -88,7 +88,7 @@ frontend/workbench
 
 **5. 检查是否装好**
 
-另开一个终端，在 `benchcraft` 文件夹里运行：
+另开一个终端，在 `flow2bench` 文件夹里运行：
 
 ```bash
 python3 skill/10-submit-task/scripts/test_sandbox.py   # 最后一行是 OK
@@ -102,7 +102,7 @@ docker info                                            # 有 Server 一节，没
 
 ## 协作方式
 
-每个人都在自己的分支上开发，`main` 只能通过 pull request 合并，合并前需要一人批准。没有写权限时，先 [fork](https://github.com/abaaba337/benchcraft/fork) 本仓库，再从你的 fork 提 pull request。
+每个人都在自己的分支上开发，`main` 只能通过 pull request 合并，合并前需要一人批准。没有写权限时，先 [fork](https://github.com/abaaba337/flow2bench/fork) 本仓库，再从你的 fork 提 pull request。
 
 ```bash
 git fetch origin
@@ -121,7 +121,7 @@ gh pr create --base main
 | `frontend/` | 用户交互界面 |
 | `skill/` | 一个管流程的核心 skill，加上每个环节各一个 skill |
 | `dependency/` | 工具和固定版本的上游规范 |
-| `benchmark/` | 用 benchcraft 做出来的评测案例 |
+| `benchmark/` | 用 Flow2Bench 做出来的评测案例 |
 
 ## 现状
 

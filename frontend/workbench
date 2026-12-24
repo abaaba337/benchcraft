@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start the benchcraft workbench. Usage: frontend/workbench [--port N]
+# Start the Flow2Bench workbench. Usage: frontend/workbench [--port N]
 set -eu
 cd "$(dirname "$0")"
 

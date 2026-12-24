@@ -1,8 +1,8 @@
-# AGENTS.md — benchcraft
+# AGENTS.md — Flow2Bench
 
 ## Scope
 
-This file applies to the whole repository. The purpose of benchcraft is to help advance recursive self-improvement (RSI): models that build hard, sound benchmarks for models. Its skills take an agent, alone or together with a researcher, from a research problem to a finished benchmark task. The standard of Terminal-Bench-Science (TB-Science) is the yardstick for the result.
+This file applies to the whole repository. The purpose of Flow2Bench is to help advance recursive self-improvement (RSI): models that build hard, sound benchmarks for models. Its skills take an agent, alone or together with a researcher, from a research problem to a finished benchmark task. The standard of Terminal-Bench-Science (TB-Science) is the yardstick for the result.
 
 The repository is public.
 

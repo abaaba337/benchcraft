@@ -193,8 +193,10 @@ class PublishingToAnEmptyRepository(Publishing):
 class Addresses(ServerCase):
     def test_wrong_targets(self):
         self.new_task()
-        git("remote", "add", "origin", "https://github.com/me/benchcraft.git", cwd=self.repo)
-        self.refused("repository_is_this", "repository", task="heat-flow", url="git@github.com:me/benchcraft.git")
+        git("remote", "add", "origin", "https://github.com/me/flow2bench.git", cwd=self.repo)
+        self.refused("repository_is_this", "repository", task="heat-flow", url="git@github.com:me/flow2bench.git")
+        for name in ("flow2bench", "benchcraft"):
+            self.refused("repository_is_this", "repository", task="heat-flow", url=f"https://github.com/abaaba337/{name}")
         self.refused("git_url_secret", "repository", task="heat-flow", url="https://token@github.com/me/x")
         self.assertEqual(github_name("https://github.com/me/tasks.git"), "me/tasks")
         self.assertIsNone(github_name("https://github.com.evil.example/a/b"))

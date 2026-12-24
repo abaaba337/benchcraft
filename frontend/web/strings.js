@@ -1,7 +1,7 @@
 // Every text of the interface. To add a language, add a table with the same keys.
 // {name} is replaced by a value. Texts of tools, skills and git are shown as they come.
 const en = {
-  "app.name": "benchcraft",
+  "app.name": "Flow2Bench",
   "app.steps": "Steps",
   "app.task": "Task",
   "app.new_task": "New task",
@@ -151,7 +151,7 @@ const en = {
   "paid.confirm": "Start the paid run",
 
   "submit.title": "Submit the task",
-  "submit.intro": "The review sandbox judges the package as TB-Science would. An accepted package joins the benchcraft benchmark, and you can push it to a GitHub repository of your own.",
+  "submit.intro": "The review sandbox judges the package as TB-Science would. An accepted package joins the Flow2Bench benchmark, and you can push it to a GitHub repository of your own.",
   "submit.gates": "Gates 1 to 9",
   "submit.gates_ok": "Passed. The last gate is this review.",
   "submit.gates_open": "Gate {number} is open. The review starts when gates 1 to 9 are passed.",
@@ -169,7 +169,7 @@ const en = {
   "review.none": "This package has not been reviewed.",
   "review.findings": "Findings: {count}",
   "review.tools_hint": "The step Test shows what the review needs on this computer.",
-  "verdict.accepted": "Accepted. This version of the task is part of the benchcraft benchmark.",
+  "verdict.accepted": "Accepted. This version of the task is part of the Flow2Bench benchmark.",
   "verdict.changes_requested": "Changes requested. Fix the package, then run the review again.",
   "verdict.inconclusive": "Inconclusive. A stage could not reach a result.",
   "verdict.incomplete": "Incomplete. Some stages have not run.",
@@ -260,7 +260,7 @@ const en = {
   "error.clone_missing": "Clone your repository first.",
   "error.clone_exists": "There is already a folder named repository in the workspace.",
   "error.clone_running": "A repository is being cloned.",
-  "error.repository_is_this": "This is the benchcraft repository itself. Tasks must never enter it. Enter a repository of your own.",
+  "error.repository_is_this": "This is the Flow2Bench repository itself. Tasks must never enter it. Enter a repository of your own.",
   "error.remote_changed": "The clone no longer points at the address you entered, so nothing is pushed. Check git remote -v in the folder repository.",
   "error.branch_name": "Enter a valid branch name.",
   "error.message_missing": "Write a commit message.",

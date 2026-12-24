@@ -1,1 +1,1 @@
-"""Local server of the benchcraft workbench. Standard library only."""
+"""Local server of the Flow2Bench workbench. Standard library only."""
