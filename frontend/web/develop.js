@@ -5,7 +5,7 @@ import { filePanel } from "/files.js";
 import { openTerminal } from "/terminal.js";
 import { t } from "/strings.js";
 
-const CHOSEN = "benchcraft-agent";
+const CHOSEN = "flow2bench-agent";
 
 function gatePanel(openRecord) {
   const body = h("div");

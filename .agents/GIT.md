@@ -1,6 +1,6 @@
 # GIT.md — Git and issue rules
 
-Remote: `abaaba337/benchcraft`, public. The harness (`.agents/`, `AGENTS.md`, `CLAUDE.md`) is committed with the repository.
+Remote: `abaaba337/flow2bench`, public. The harness (`.agents/`, `AGENTS.md`, `CLAUDE.md`) is committed with the repository.
 
 ## Part 1: Git
 
@@ -35,7 +35,7 @@ The order is fixed:
 - `abaaba337`, `Homingdung` and `yuewu2` may merge a pull request without meeting these conditions. The exemption holds only for pull requests, so they cannot push to `main` directly either. People who join later are not exempt.
 - An exempt merge needs the user's word: do not use `gh pr merge --admin` without being asked.
 
-The hook `.githooks/pre-push` refuses the same pushes before they leave the computer, in clones that have run `git config core.hooksPath .githooks`. To see the ruleset: `gh api repos/abaaba337/benchcraft/rules/branches/main`.
+The hook `.githooks/pre-push` refuses the same pushes before they leave the computer, in clones that have run `git config core.hooksPath .githooks`. To see the ruleset: `gh api repos/abaaba337/flow2bench/rules/branches/main`.
 
 ### 3. What to commit
 

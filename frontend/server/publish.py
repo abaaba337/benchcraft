@@ -27,6 +27,10 @@ def _same_repository(a, b):
     return plain(a) == plain(b)
 
 
+# This project under its present and its former name: GitHub redirects the old address.
+THIS_PROJECT = ("https://github.com/abaaba337/flow2bench", "https://github.com/abaaba337/benchcraft")
+
+
 class Publish:
     def __init__(self, paths, tasks, review, sessions):
         self.paths, self.tasks, self.review, self.sessions = paths, tasks, review, sessions
@@ -69,7 +73,8 @@ class Publish:
         """Reference solutions and hidden data must never reach the history of this repository."""
         _, remotes, _ = capture(["git", "remote", "-v"], cwd=self.paths.repo)
         lines = [line.split() for line in remotes.splitlines()]
-        if any(_same_repository(url, line[1]) for line in lines if len(line) > 1):
+        own = [*THIS_PROJECT, *(line[1] for line in lines if len(line) > 1)]
+        if any(_same_repository(url, address) for address in own):
             raise Refused("repository_is_this")
 
     def clone(self, name, url):

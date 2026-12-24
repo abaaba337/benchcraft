@@ -1,13 +1,13 @@
 <div align="center">
 
-# benchcraft: Turn your research into benchmark tasks for AI agents
+# Flow2Bench: Turn your research into benchmark tasks for AI agents
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" width="440" alt="benchcraft logo">
+  <img src="assets/logo-light.svg" width="380" alt="Flow2Bench logo">
 </picture>
 
-[![How it works](https://img.shields.io/badge/HOW_IT_WORKS-000000?style=flat-square)](#how-it-works) [![Status: early development](https://img.shields.io/badge/EARLY_DEVELOPMENT-000000?style=flat-square)](#status)
+[![How it works](https://img.shields.io/badge/HOW_IT_WORKS-1E293B?style=flat-square)](#how-it-works) [![Status: early development](https://img.shields.io/badge/EARLY_DEVELOPMENT-10B981?style=flat-square)](#status)
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -15,15 +15,15 @@
 
 ## Goals
 
-The purpose of benchcraft is to help advance **recursive self-improvement (RSI)**: models that build benchmarks hard enough to show what models cannot do yet.
+The purpose of Flow2Bench is to help advance **recursive self-improvement (RSI)**: models that build benchmarks hard enough to show what models cannot do yet.
 
-**Build.** benchcraft gives an agent one skill for each stage of building a benchmark task, from finding the problem to the finished package. An agent can work through all stages alone, or together with a researcher who brings the problem and the expertise.
+**Build.** Flow2Bench gives an agent one skill for each stage of building a benchmark task, from finding the problem to the finished package. An agent can work through all stages alone, or together with a researcher who brings the problem and the expertise.
 
 **Evaluate.** Two questions decide how good a task is. Does it pass our review sandbox, which replays the review pipeline of [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science), an established benchmark of real research work? And does it defeat other agents, or even the author's own sub-agents, when authors and solvers are strictly isolated from each other?
 
 ## How it works
 
-This is the process for building a task with benchcraft. An agent can do every stage; you can step in at any point.
+This is the process for building a task with Flow2Bench. An agent can do every stage; you can step in at any point.
 
 <div align="center">
 
@@ -44,7 +44,7 @@ This is the process for building a task with benchcraft. An agent can do every s
 
 ## Getting started
 
-benchcraft runs on Linux, macOS and Windows with WSL 2. On Windows, do everything inside WSL.
+Flow2Bench runs on Linux, macOS and Windows with WSL 2. On Windows, do everything inside WSL.
 
 **1. Check what you need**
 
@@ -57,11 +57,11 @@ benchcraft runs on Linux, macOS and Windows with WSL 2. On Windows, do everythin
 
 With Docker Desktop on Windows, also turn on [WSL integration](https://docs.docker.com/desktop/features/wsl/).
 
-**2. Download benchcraft and the pinned Terminal-Bench-Science rules**
+**2. Download Flow2Bench and the pinned Terminal-Bench-Science rules**
 
 ```bash
-git clone https://github.com/abaaba337/benchcraft.git
-cd benchcraft
+git clone https://github.com/abaaba337/flow2bench.git
+cd flow2bench
 git config core.hooksPath .githooks   # refuses direct pushes to main
 dependency/fetch_upstream.sh
 ```
@@ -88,7 +88,7 @@ Open the address it prints in your browser. Do not share it: it gives full acces
 
 **5. Check the setup**
 
-Run these in the `benchcraft` folder, in a second terminal:
+Run these in the `flow2bench` folder, in a second terminal:
 
 ```bash
 python3 skill/10-submit-task/scripts/test_sandbox.py   # ends with OK
@@ -102,7 +102,7 @@ Working with an agent uses your plan or credit with its provider. Reviews, model
 
 ## Working together
 
-Everyone builds on their own branch, and `main` changes only through pull requests, which need one approval. Without write access, [fork](https://github.com/abaaba337/benchcraft/fork) the repository and open the pull request from your fork.
+Everyone builds on their own branch, and `main` changes only through pull requests, which need one approval. Without write access, [fork](https://github.com/abaaba337/flow2bench/fork) the repository and open the pull request from your fork.
 
 ```bash
 git fetch origin
@@ -121,7 +121,7 @@ Task packages stay on your computer or in your own private repository. Git ignor
 | `frontend/` | User interface |
 | `skill/` | One core skill for the process, and one skill for each stage |
 | `dependency/` | Tools and pinned upstream rules |
-| `benchmark/` | Benchmark cases developed with benchcraft |
+| `benchmark/` | Benchmark cases developed with Flow2Bench |
 
 ## Status
 

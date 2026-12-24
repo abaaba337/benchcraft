@@ -1,7 +1,7 @@
 // Talks to the local server. The token comes with the address, after #, and stays in this tab.
 import { t } from "/strings.js";
 
-const KEY = "benchcraft-token";
+const KEY = "flow2bench-token";
 const given = new URLSearchParams(location.hash.slice(1)).get("token");
 if (given) {
   sessionStorage.setItem(KEY, given);
@@ -38,7 +38,7 @@ export const post = (action, values = {}) =>
   call(`/api/${action}`, { method: "POST", body: JSON.stringify(values) });
 
 export function openSocket(session) {
-  const socket = new WebSocket(`ws://${location.host}/api/terminal/${session}`, ["benchcraft", `token.${token}`]);
+  const socket = new WebSocket(`ws://${location.host}/api/terminal/${session}`, ["flow2bench", `token.${token}`]);
   socket.binaryType = "arraybuffer";
   return socket;
 }

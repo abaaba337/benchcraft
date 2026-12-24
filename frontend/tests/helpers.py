@@ -125,7 +125,7 @@ class Socket:
         lines = [f"GET /api/terminal/{session} HTTP/1.1", f"Host: {host or case.host}", "Upgrade: websocket",
                  "Connection: Upgrade", "Sec-WebSocket-Version: 13",
                  "Sec-WebSocket-Key: " + base64.b64encode(os.urandom(16)).decode(),
-                 "Sec-WebSocket-Protocol: benchcraft, token." + (case.app.token if token is None else token)]
+                 "Sec-WebSocket-Protocol: flow2bench, token." + (case.app.token if token is None else token)]
         if origin != "":
             lines.append(f"Origin: {origin or 'http://' + case.host}")
         self.raw.sendall(("\r\n".join(lines) + "\r\n\r\n").encode())
