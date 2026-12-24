@@ -3,8 +3,8 @@
 # Flow2Bench: Turn your research into benchmark tasks for AI agents
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" width="380" alt="Flow2Bench logo">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow2bench-dark.svg">
+  <img src="assets/flow2bench-light.svg" width="380" alt="Flow2Bench logo">
 </picture>
 
 [![How it works](https://img.shields.io/badge/HOW_IT_WORKS-1E293B?style=flat-square)](#how-it-works) [![Status: early development](https://img.shields.io/badge/EARLY_DEVELOPMENT-10B981?style=flat-square)](#status)
@@ -28,8 +28,8 @@ This is the process for building a task with Flow2Bench. An agent can do every s
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/process-en-dark.svg">
-  <img src="assets/process-en-light.svg" width="640" alt="Your research, then five steps: find a task, shape the proposal, build the task, test and refine, submit to the sandbox. Building and testing repeat until every check passes.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-en-dark.svg">
+  <img src="assets/workflow-en-light.svg" width="640" alt="Your research, then five steps: find a task, shape the proposal, build the task, test and refine, submit to the sandbox. Building and testing repeat until every check passes.">
 </picture>
 
 | Stage | What happens | Skills |
