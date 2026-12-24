@@ -33,6 +33,7 @@ The order is fixed:
 | Dependency | `dependency/**` | After the script has run successfully |
 | Case card | `benchmark/AGENTS.md` | After the task is merged upstream |
 | Harness | `.agents/**`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `README.zh-CN.md` | After a real change to rules, logs or descriptions |
+| Images | `assets/**` | After checking the exported files |
 | Configuration | `.gitignore` | When it changes |
 
 Never commit the following, not even with `git add -f`:

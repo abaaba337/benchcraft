@@ -22,6 +22,7 @@ Reading order:
 | `AGENTS.md`, `CLAUDE.md` | This file; `CLAUDE.md` is the entry point and contains `@AGENTS.md` | — |
 | `README.md`, `README.zh-CN.md` | User-facing description in English and Chinese, linked to each other at the top | — |
 | `.gitignore` | Ignore rules | — |
+| `assets/` | Icon and images for the project page | [`assets/AGENTS.md`](assets/AGENTS.md) |
 | `frontend/` | User interface | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
 | `skill/` | Skills for building benchmarks, one per stage | [`skill/AGENTS.md`](skill/AGENTS.md) |
 | `dependency/` | External tools and pinned upstream rules | [`dependency/AGENTS.md`](dependency/AGENTS.md) |
