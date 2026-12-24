@@ -30,7 +30,7 @@ from .websocket import Closed, WebSocket, accept_key
 WEB = Path(__file__).resolve().parents[1] / "web"
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml"}
-IMAGES = ["favicon.svg", "flow2bench-wide-light.svg", "flow2bench-wide-dark.svg"]
+IMAGES = ["favicon.svg", "heading-light.svg", "heading-dark.svg"]
 MAX_BODY = 5_000_000
 
 

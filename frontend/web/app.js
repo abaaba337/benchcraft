@@ -82,8 +82,8 @@ async function refresh() {
 }
 
 const logo = h("picture", {},
-  h("source", { media: "(prefers-color-scheme: dark)", srcset: "/images/flow2bench-wide-dark.svg" }),
-  h("img", { src: "/images/flow2bench-wide-light.svg", alt: t("app.name"), className: "logo" }));
+  h("source", { media: "(prefers-color-scheme: dark)", srcset: "/images/heading-dark.svg" }),
+  h("img", { src: "/images/heading-light.svg", alt: t("app.name"), className: "logo" }));
 
 if (hasToken()) {
   document.body.append(h("header", {}, logo, picker, steps), banner, main);

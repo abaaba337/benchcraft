@@ -9,7 +9,7 @@ Images for the project page.
 | Path | Content |
 | --- | --- |
 | `AGENTS.md` | This file |
-| `flow2bench-wide-light.svg`, `flow2bench-wide-dark.svg` | The logo for light and dark pages: streams with nodes flow into a bar chart, with the name Flow2Bench beside them. Used by the READMEs and the workbench |
+| `heading-light.svg`, `heading-dark.svg` | The logo for light and dark pages: streams with nodes flow into a bar chart, with the name Flow2Bench beside them. Used by the READMEs and the workbench |
 | `icon.svg` | The project icon: the mark above the name on a white tile with a soft shadow |
 | `favicon.svg` | The mark with only three streams and no name, for browser tabs and other small sizes |
 | `icon.png` | The icon at 512 × 512 with a transparent background |
