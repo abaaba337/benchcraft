@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" width="420" alt="benchcraft 标志">
+  <img src="assets/logo-light.svg" width="440" alt="benchcraft 标志">
 </picture>
 
 [![工作流程](https://img.shields.io/badge/工作流程-000000?style=flat-square)](#工作流程) [![现状：开发初期](https://img.shields.io/badge/开发初期-000000?style=flat-square)](#现状)
@@ -13,23 +13,26 @@
 
 </div>
 
-benchcraft 帮助科研人员把自己已发表或正在进行的研究，转化成高质量的评测任务。它参照 [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science) 的贡献流程，目标是让做出来的任务达到能合并进去的标准。
+## 目标
 
-它面向在某个领域有科研积累的人。科学内容由你提供，任务由你自己写；benchcraft 带你走完流程，搭好框架，并检查结果。
+benchcraft 同步做两件事。
+
+**1. 帮助科研人员做出更好的 benchmark。** benchcraft 用一组 skill，帮助有科研积累的研究人员把自己的成果转化成高质量的评测任务。它参照 [Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science) 的标准流程，目标是让任务达到能合并进去的标准。科学内容由你提供，任务由你自己写；benchcraft 带你走完流程，搭好框架，并检查结果。
+
+**2. 评测大模型开发 benchmark 的能力。** 在没有人类帮助和提示的情况下，大模型能不能出足够难的题，难倒其他智能体，甚至难倒它自己的子智能体？出题方和解题方严格隔离。我们希望这个 benchmark 有助于推动递归式自我改进（RSI）。
 
 ## 工作流程
 
-以下是计划中的流程：
+以下是计划中用 benchcraft 做一个任务的流程：
 
-```mermaid
-flowchart LR
-    A[你的研究] --> B[找题目]
-    B --> C[理清提案]
-    C --> D[搭建任务]
-    D --> E[测试和改进]
-    E --> F[准备 PR]
-    E -. 反复 .-> D
-```
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/process-zh-dark.svg">
+  <img src="assets/process-zh-light.svg" width="640" alt="从你的研究出发，分五步：找题目、理清提案、搭建任务、测试和改进、准备 PR。搭建和测试反复进行，直到检查全部通过。">
+</picture>
+
+</div>
 
 | 阶段 | 你 | benchcraft |
 | --- | --- | --- |

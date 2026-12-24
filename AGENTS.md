@@ -103,6 +103,7 @@ Reading order:
                    (upstream standards, tools)
   ```
 
+- **Second track**: a benchmark of how well models develop benchmarks. With no human help and no hints, can a model write tasks that defeat other agents, or its own sub-agents, under proper isolation? It is meant to help advance recursive self-improvement.
 - **Key decisions**:
   - There is one source for the standards: the pinned upstream rules. Skills refer to them, and the frontend calls the skills.
   - Skills do not write the task instruction or the reference solution, because upstream requires people to write them.
