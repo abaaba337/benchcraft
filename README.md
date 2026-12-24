@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/heading-dark.svg">
-  <img src="assets/heading-light.svg" width="760" alt="Flow2Bench logo">
+  <img src="assets/heading-light.svg" width="580" alt="Flow2Bench logo">
 </picture>
 
 [![How it works](https://img.shields.io/badge/HOW_IT_WORKS-1E293B?style=flat-square)](#how-it-works) [![Status: early development](https://img.shields.io/badge/EARLY_DEVELOPMENT-10B981?style=flat-square)](#status)
