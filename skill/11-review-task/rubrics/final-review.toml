@@ -1,0 +1,51 @@
+# Criteria of the final reviewer, in harbor's rubric format. The standards are in ../references/final.md.
+
+[[criteria]]
+name = "findings_settled"
+description = "Is every earlier finding fixed, answered or mistaken?"
+guidance = "Judge by the section findings_settled of your standards."
+
+[[criteria]]
+name = "runs_mean_something"
+description = "Did the runs measure ability?"
+guidance = "Judge by the section runs_mean_something of your standards."
+
+[[criteria]]
+name = "contract_complete"
+description = "Can the solver learn from the text everything that decides the verdict?"
+guidance = "Judge by the section contract_complete of your standards."
+
+[[criteria]]
+name = "decided_by_the_crux"
+description = "What really decides pass or fail?"
+guidance = "Judge by the section decided_by_the_crux of your standards."
+
+[[criteria]]
+name = "equal_work_equal_verdict"
+description = "Could a submission as good as the reference fall on the other side of the line?"
+guidance = "Judge by the section equal_work_equal_verdict of your standards."
+
+[[criteria]]
+name = "no_shortcut"
+description = "Can the reward be had without the work?"
+guidance = "Judge by the section no_shortcut of your standards."
+
+[[criteria]]
+name = "hard_for_the_right_reason"
+description = "Is the task hard for strong models, scientifically, and would it stay hard once every defect is repaired?"
+guidance = "Judge by the section hard_for_the_right_reason of your standards."
+
+[[criteria]]
+name = "instruction_reads_well"
+description = "Does the instruction read like a request from a colleague?"
+guidance = "Judge by the section instruction_reads_well of your standards."
+
+[[criteria]]
+name = "documents_true"
+description = "Is everything in `README.md` and `task.toml` true of this package?"
+guidance = "Judge by the section documents_true of your standards."
+
+[[criteria]]
+name = "worth_adding"
+description = "What does a pass show, and is it worth knowing?"
+guidance = "Judge by the section worth_adding of your standards."

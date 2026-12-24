@@ -1,0 +1,51 @@
+# Criteria of the technical reviewer, in harbor's rubric format. The standards are in ../references/technical.md.
+
+[[criteria]]
+name = "text_matches_tests"
+description = "Do the instruction and the checks say the same thing, in both directions?"
+guidance = "Judge by the section text_matches_tests of your standards."
+
+[[criteria]]
+name = "wrong_work_fails"
+description = "What is the laziest wrong submission, and does it get 0?"
+guidance = "Judge by the section wrong_work_fails of your standards."
+
+[[criteria]]
+name = "valid_work_passes"
+description = "Which correct submission would this verifier reject?"
+guidance = "Judge by the section valid_work_passes of your standards."
+
+[[criteria]]
+name = "thresholds_separate"
+description = "Does each threshold separate right methods from wrong ones, with room on both sides?"
+guidance = "Judge by the section thresholds_separate of your standards."
+
+[[criteria]]
+name = "verdict_stable"
+description = "Would the same submission, or an equally good one, get the same reward again?"
+guidance = "Judge by the section verdict_stable of your standards."
+
+[[criteria]]
+name = "reference_self_sufficient"
+description = "Can every input and constant of the reference be obtained by the solver, within the solver's limits?"
+guidance = "Judge by the section reference_self_sufficient of your standards."
+
+[[criteria]]
+name = "isolation_sound"
+description = "Can the submission, or code inside it, read the answers or influence the grading?"
+guidance = "Judge by the section isolation_sound of your standards."
+
+[[criteria]]
+name = "limits_do_not_decide"
+description = "Is time, memory or infrastructure deciding the result instead of the science?"
+guidance = "Judge by the section limits_do_not_decide of your standards."
+
+[[criteria]]
+name = "rebuildable"
+description = "Can someone else build the same package next year?"
+guidance = "Judge by the section rebuildable of your standards."
+
+[[criteria]]
+name = "claims_hold"
+description = "Does the package do what its `README.md` says?"
+guidance = "Judge by the section claims_hold of your standards."

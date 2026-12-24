@@ -1,0 +1,46 @@
+# Criteria of the domain reviewer, in harbor's rubric format. The standards are in ../references/domain.md.
+
+[[criteria]]
+name = "failures_fair"
+description = "Did each run fail through its own scientific error, and was each pass earned?"
+guidance = "Judge by the section failures_fair of your standards."
+
+[[criteria]]
+name = "fully_specified"
+description = "Could a competent expert follow the text, make a standard choice and still be rejected?"
+guidance = "Judge by the section fully_specified of your standards."
+
+[[criteria]]
+name = "answer_determined"
+description = "Do the supplied data fix the graded answer to the required accuracy?"
+guidance = "Judge by the section answer_determined of your standards."
+
+[[criteria]]
+name = "ground_truth_right"
+description = "Is the key itself right, and would another expert agree?"
+guidance = "Judge by the section ground_truth_right of your standards."
+
+[[criteria]]
+name = "science_valid"
+description = "Would a specialist recognize this problem, and do the data obey the task's own model?"
+guidance = "Judge by the section science_valid of your standards."
+
+[[criteria]]
+name = "thresholds_mean_something"
+description = "Is a result just inside the limit scientifically different from one just outside?"
+guidance = "Judge by the section thresholds_mean_something of your standards."
+
+[[criteria]]
+name = "reference_legitimate"
+description = "Could someone with only the solver's files have written this solution, and does it work because the method is right?"
+guidance = "Judge by the section reference_legitimate of your standards."
+
+[[criteria]]
+name = "difficulty_is_science"
+description = "Is what separates pass from fail the science that the task claims to test?"
+guidance = "Judge by the section difficulty_is_science of your standards."
+
+[[criteria]]
+name = "text_for_an_expert"
+description = "Which sentences would a good specialist not need?"
+guidance = "Judge by the section text_for_an_expert of your standards."
