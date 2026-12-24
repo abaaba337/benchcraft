@@ -3,8 +3,8 @@
 # Flow2Bench：把你的研究变成 AI 智能体的评测任务
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow2bench-wide-dark.svg">
-  <img src="assets/flow2bench-wide-light.svg" width="480" alt="Flow2Bench 标志">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-dark.svg">
+  <img src="assets/heading-light.svg" width="760" alt="Flow2Bench 标志">
 </picture>
 
 [![工作流程](https://img.shields.io/badge/工作流程-1E293B?style=flat-square)](#工作流程) [![现状：开发初期](https://img.shields.io/badge/开发初期-10B981?style=flat-square)](#现状)
